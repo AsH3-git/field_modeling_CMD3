@@ -66,9 +66,10 @@ def main():
     validate(g)
     report.parent.mkdir(parents=True,exist_ok=True)
     cmd=['pvpython',HERE/'export_field_v7.py',vtu,'--geometry',gp,'--output',report,'--table',a.table,'--step',a.step,'--map-step',a.map_step,'--zoom-step',a.zoom_step,'--batch',a.batch,'--plot-python',sys.executable]
-    if a.table=='grid':
-        zlo=g['outer'][2];zhi=zlo+g['outer'][5]
-        cmd+=['--box',*(a.box if a.box is not None else [-10,10,-5,5,zlo,zhi])]
+    # Default ROI is already defined by export_field_v7.py. Do not send
+    # bare negative arguments through ParaView's vtkCLIOptions parser.
+    if a.table=='grid' and a.box is not None:
+        cmd+=['--box-spec','bounds:'+','.join(map(str,a.box))]
     if a.allow_ultra_grid:cmd+=['--allow-ultra-grid']
     cmd+=['--surface' if a.surface else '--no-surface']
     # Maps and plots are finished before the long table export.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run with pvpython: one compressed CSV and sampled coordinate-plane maps."""
-import argparse, gzip, json, math, shutil, time, subprocess
+import argparse, gzip, json, math, shutil, time, subprocess, re, sys
 from pathlib import Path
 import numpy as np
 from vtkmodules.util.numpy_support import vtk_to_numpy
@@ -88,10 +88,27 @@ def table_axes(g,bb,step):
         if bb[2,0]<=z0<=bb[2,1] and np.min(np.abs(axes[2]-z0))>1e-9:axes[2]=np.sort(np.r_[axes[2],z0])
     return axes
 
+def parse_box_spec(value):
+    """Use a non-option-looking token to transport negative coordinates."""
+    if not value.startswith('bounds:'):
+        raise argparse.ArgumentTypeError('Expected bounds:xmin,xmax,ymin,ymax,zmin,zmax')
+    try:
+        result = [float(v) for v in value[7:].split(',')]
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError('Invalid numeric box coordinates') from exc
+    if len(result) != 6 or not all(math.isfinite(v) for v in result):
+        raise argparse.ArgumentTypeError('Expected six finite box coordinates')
+    return result
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('vtu',type=Path);p.add_argument('--geometry',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--step',type=float,default=.1);p.add_argument('--table',choices=['grid','nodes','none'],default='grid');p.add_argument('--box',nargs=6,type=float);p.add_argument('--map-step',type=float,default=.25);p.add_argument('--zoom-step',type=float,default=.1);p.add_argument('--batch',type=int,default=200000);p.add_argument('--skip-maps',action='store_true');p.add_argument('--allow-ultra-grid',action='store_true');p.add_argument('--plot-python',help='System Python with matplotlib; render before table');p.add_argument('--surface',action=argparse.BooleanOptionalAction,default=True)
-    a=p.parse_args()
+    p.add_argument('--step',type=float,default=.1);p.add_argument('--table',choices=['grid','nodes','none'],default='grid');box_group=p.add_mutually_exclusive_group();box_group.add_argument('--box',nargs=6,type=float);box_group.add_argument('--box-spec',type=parse_box_spec,dest='box_spec',help='bounds:xmin,xmax,ymin,ymax,zmin,zmax (pvpython-safe)');p.add_argument('--map-step',type=float,default=.25);p.add_argument('--zoom-step',type=float,default=.1);p.add_argument('--batch',type=int,default=200000);p.add_argument('--skip-maps',action='store_true');p.add_argument('--allow-ultra-grid',action='store_true');p.add_argument('--plot-python',help='System Python with matplotlib; render before table');p.add_argument('--surface',action=argparse.BooleanOptionalAction,default=True)
+    # Some ParaView versions rewrite -10 as --10 before Python sees it.
+    # Repair only tokens consisting entirely of a signed numeric literal.
+    argv=[v[1:] if re.fullmatch(r'--(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?',v) else v for v in sys.argv[1:]]
+    a=p.parse_args(argv)
+    if a.box_spec is not None: a.box=a.box_spec
     if not all(math.isfinite(s) and .001<=s<=10 for s in (a.step,a.map_step,a.zoom_step)) or a.step>.1 or a.batch<1: p.error('Table step 0.001..0.1 mm; map steps 0.001..10 mm; batch > 0')
     if a.box and a.table!='grid':p.error('--box requires --table grid')
     g=json.loads(a.geometry.read_text()); raw=Sampler(a.vtu,g);s=PeriodicSampler(raw,g);bounds=np.array(s.bounds).reshape(3,2)

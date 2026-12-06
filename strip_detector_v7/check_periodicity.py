@@ -3,7 +3,7 @@
 Exit 0 = sampled checks pass; 2 = fail; 3 = insufficient coverage.
 The reconstruction is not an independent FEM solution.
 """
-import argparse, csv, json, math, sys
+import argparse, csv, json, math, sys, re
 from pathlib import Path
 import numpy as np
 from sampling_base import Sampler, axis, cartesian_batches
@@ -122,7 +122,10 @@ def compare_reference(s, path, step=.2, batch=200000):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path,nargs='?',default=Path.home()/'fem_detector_v7_40M');p.add_argument('--vtu',type=Path);p.add_argument('--output',type=Path);p.add_argument('--step',type=float,default=.1);p.add_argument('--field-abs',type=float,default=.1);p.add_argument('--field-rel',type=float,default=.05);p.add_argument('--voltage-abs',type=float,default=1e-4);p.add_argument('--derivative-step',type=float,default=.02);p.add_argument('--reconstruct-step',type=float,default=.5);p.add_argument('--y-range',type=float,nargs=2,default=[-100.,100.]);p.add_argument('--no-reconstruct',action='store_true');p.add_argument('--reconstruct-on-fail',action='store_true');p.add_argument('--batch',type=int,default=200000);p.add_argument('--reference-vtu',type=Path);p.add_argument('--reference-step',type=float,default=.2);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path,nargs='?',default=Path.home()/'fem_detector_v7_40M');p.add_argument('--vtu',type=Path);p.add_argument('--output',type=Path);p.add_argument('--step',type=float,default=.1);p.add_argument('--field-abs',type=float,default=.1);p.add_argument('--field-rel',type=float,default=.05);p.add_argument('--voltage-abs',type=float,default=1e-4);p.add_argument('--derivative-step',type=float,default=.02);p.add_argument('--reconstruct-step',type=float,default=.5);p.add_argument('--y-range',type=float,nargs=2,default=[-100.,100.]);p.add_argument('--no-reconstruct',action='store_true');p.add_argument('--reconstruct-on-fail',action='store_true');p.add_argument('--batch',type=int,default=200000);p.add_argument('--reference-vtu',type=Path);p.add_argument('--reference-step',type=float,default=.2)
+    # Same pvpython CLI issue for custom negative --y-range values.
+    argv=[v[1:] if re.fullmatch(r'--(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?',v) else v for v in sys.argv[1:]]
+    a=p.parse_args(argv)
     if not all(math.isfinite(v) and v>0 for v in (a.step,a.field_abs,a.field_rel,a.voltage_abs,a.derivative_step,a.reconstruct_step,a.reference_step)) or a.step<.01 or a.derivative_step>=.2 or a.batch<1 or not all(math.isfinite(v) for v in a.y_range) or not a.y_range[0]<a.y_range[1]:p.error('Invalid diagnostic parameters')
     root=a.root.expanduser().resolve();g=json.loads((root/'geometry.json').read_text());validate(g)
     files=sorted((root/'elmer_mesh').glob('case_cg_diagonal_omp*_t0001.vtu'))
