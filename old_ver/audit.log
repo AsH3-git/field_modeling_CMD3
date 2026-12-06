@@ -1,0 +1,468 @@
+
+--- case.sif ---
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "elmer_mesh"
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Output File = "case.result"
+  Post File = "case.vtu"
+End
+
+Constants
+  Permittivity Of Vacuum = Real 8.8542e-12
+End
+
+Material 1
+  Name = "LXe"
+  Relative Permittivity = Real 1.89
+End
+
+Material 2
+  Name = "FR-4"
+  Relative Permittivity = Real 4.3
+End
+
+Material 3
+  Name = "Vacuum gaps"
+  Relative Permittivity = Real 1.0
+End
+
+Equation 1
+  Name = "Electrostatics"
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Equation = "Electrostatics"
+  Procedure = "StatElecSolve" "StatElecSolver"
+  Variable = Potential
+  Variable DOFs = 1
+  Calculate Electric Field = Logical True
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStab
+  Linear System Preconditioning = ILU0
+  Linear System Max Iterations = 1000
+  Linear System Convergence Tolerance = 1.0e-8
+  Linear System Abort Not Converged = Logical True
+  Linear System Residual Output = 10
+  Steady State Convergence Tolerance = 1.0e-8
+End
+
+Body 1
+  Name = "LXe"
+  Target Bodies(1) = 1
+  Equation = 1
+  Material = 1
+End
+
+Body 2
+  Name = "FR4"
+  Target Bodies(1) = 2
+  Equation = 1
+  Material = 2
+End
+
+Body 3
+  Name = "Vacuum"
+  Target Bodies(1) = 3
+  Equation = 1
+  Material = 3
+End
+
+Boundary Condition 1
+  Name = "signal_1V"
+  Target Boundaries(1) = 1
+  Potential = Real 1.0
+End
+
+Boundary Condition 2
+  Name = "ground_0V"
+  Target Boundaries(1) = 2
+  Potential = Real 0.0
+End
+
+Boundary Condition 7
+  Name = "ymin_0V"
+  Target Boundaries(1) = 7
+  Potential = Real 0.0
+End
+
+Boundary Condition 8
+  Name = "ymax_0V"
+  Target Boundaries(1) = 8
+  Potential = Real 0.0
+End
+
+Boundary Condition 3
+  Name = "open_zmax"
+  Target Boundaries(1) = 3
+  Electric Infinity BC = Logical True
+  Farfield Potential = Real 0.0
+End
+
+Boundary Condition 4
+  Name = "open_zmin"
+  Target Boundaries(1) = 4
+  Electric Infinity BC = Logical True
+  Farfield Potential = Real 0.0
+End
+
+! X faces: natural zero normal flux. Interface 9: no imposed BC.
+
+
+--- case_zcheck.sif ---
+! Diagnostic normalized source-free potential solve; physical epsilon_r unchanged.
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "elmer_mesh"
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Output File = "case_zcheck.result"
+  Post File = "case_zcheck.vtu"
+End
+
+Constants
+  Permittivity Of Vacuum = Real 1.0
+End
+
+Material 1
+  Name = "LXe"
+  Relative Permittivity = Real 1.89
+End
+
+Material 2
+  Name = "FR-4"
+  Relative Permittivity = Real 4.3
+End
+
+Material 3
+  Name = "Vacuum gaps"
+  Relative Permittivity = Real 1.0
+End
+
+Equation 1
+  Name = "Electrostatics"
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Equation = "Electrostatics"
+  Procedure = "StatElecSolve" "StatElecSolver"
+  Variable = Potential
+  Variable DOFs = 1
+  Calculate Electric Field = Logical True
+  Linear System Solver = Iterative
+  Linear System Scaling = Logical True
+  Linear System Iterative Method = BiCGStab
+  Linear System Preconditioning = ILU0
+  Linear System Max Iterations = 5000
+  Linear System Convergence Tolerance = 1.0e-12
+  Linear System Abort Not Converged = Logical True
+  Linear System Residual Output = 10
+  Steady State Convergence Tolerance = 1.0e-8
+End
+
+Body 1
+  Name = "LXe"
+  Target Bodies(1) = 1
+  Equation = 1
+  Material = 1
+End
+
+Body 2
+  Name = "FR4"
+  Target Bodies(1) = 2
+  Equation = 1
+  Material = 2
+End
+
+Body 3
+  Name = "Vacuum"
+  Target Bodies(1) = 3
+  Equation = 1
+  Material = 3
+End
+
+Boundary Condition 1
+  Name = "signal_1V"
+  Target Boundaries(1) = 1
+  Potential = Real 1.0
+End
+
+Boundary Condition 2
+  Name = "ground_0V"
+  Target Boundaries(1) = 2
+  Potential = Real 0.0
+End
+
+Boundary Condition 7
+  Name = "ymin_0V"
+  Target Boundaries(1) = 7
+  Potential = Real 0.0
+End
+
+Boundary Condition 8
+  Name = "ymax_0V"
+  Target Boundaries(1) = 8
+  Potential = Real 0.0
+End
+
+Boundary Condition 3
+  Name = "open_zmax"
+  Target Boundaries(1) = 3
+  Electric Infinity BC = Logical True
+  Farfield Potential = Real 0.0
+End
+
+Boundary Condition 4
+  Name = "open_zmin"
+  Target Boundaries(1) = 4
+  Electric Infinity BC = Logical True
+  Farfield Potential = Real 0.0
+End
+
+! X faces: natural zero normal flux. Interface 9: no imposed BC.
+
+
+--- elmer_mesh/mesh.names ---
+! ----- names for bodies -----
+$ lxe = 1
+$ fr4 = 2
+$ vacuum = 3
+! ----- names for boundaries -----
+$ signal_1V = 1
+$ ground_0V = 2
+$ open_zmax = 3
+$ open_zmin = 4
+$ xmin_natural = 5
+$ xmax_natural = 6
+$ ymin_0V = 7
+$ ymax_0V = 8
+$ dielectric_interface = 9
+
+
+--- elmersolver.log: last 100 lines ---
+ELMER SOLVER (v 26.2) STARTED AT: 2026/11/26 23:54:03
+ParCommInit: Initialize #PEs: 1
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+MAIN: This program is free software licensed under (L)GPL
+MAIN: Copyright 1st April 1995 - , CSC - IT Center for Science Ltd.
+MAIN: Webpage http://www.csc.fi/elmer, Email elmeradm@csc.fi
+MAIN: Version: 26.2-master (Rev: 9361d60, Compiled: 2026-11-24)
+MAIN:  Running one task without MPI parallelization.
+MAIN:  Running in parallel with 8 threads per task.
+MAIN:  Lua interpreter linked in.
+MAIN: =============================================================
+MAIN: 
+MAIN: 
+MAIN: -------------------------------------
+MAIN: Reading Model: case.sif
+LoadInputFile: Scanning input file: case.sif
+LoadInputFile: Scanning only size info
+LoadInputFile: First time visiting
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Loading input file: case.sif
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Number of BCs: 8
+WARNING:: LoadInputFile: Entry missing for: Boundary Condition 5
+WARNING:: LoadInputFile: Entry missing for: Boundary Condition 6
+LoadInputFile: Number of Body Forces: 0
+LoadInputFile: Number of Initial Conditions: 0
+LoadInputFile: Number of Materials: 3
+LoadInputFile: Number of Equations: 1
+LoadInputFile: Number of Solvers: 1
+LoadInputFile: Number of Bodies: 3
+ElmerMeshReader: Base mesh name: ./elmer_mesh
+LoadMesh: Elapsed REAL time:    21.8065 (s)
+MAIN: -------------------------------------
+AddVtuOutputSolverHack: Adding ResultOutputSolver to write VTU output in file: case
+OptimizeBandwidth: Initial bandwidth for electrostatics: 4749957
+OptimizeBandwidth: Optimized bandwidth for electrostatics: 175393
+MAIN: Number of timesteps to be saved: 1
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            1
+MAIN: -------------------------------------
+MAIN: 
+StatElecSolver: -------------------------------------
+StatElecSolver: Electrostatics solver:
+StatElecSolver: -------------------------------------
+StatElecSolver:    Assembly:   0 % done
+StatElecSolver:    Assembly:   1 % done
+StatElecSolver:    Assembly:   1 % done
+
+...
+StatElecSolver:    Assembly:   2 % done
+StatElecSolver:    Assembly:   3 % done
+StatElecSolver:    Assembly:   3 % done
+StatElecSolver:    Assembly:   4 % done
+StatElecSolver:    Assembly:   5 % done
+StatElecSolver:    Assembly:   6 % done
+StatElecSolver:    Assembly:   6 % done
+StatElecSolver:    Assembly:   7 % done
+StatElecSolver:    Assembly:   8 % done
+StatElecSolver:    Assembly:   9 % done
+StatElecSolver:    Assembly:   9 % done
+StatElecSolver:    Assembly:  10 % done
+StatElecSolver:    Assembly:  10 % done
+StatElecSolver:    Assembly:  11 % done
+StatElecSolver:    Assembly:  11 % done
+StatElecSolver:  Assembly (s)          :   141.02710500000001
+      10 0.5947E-01
+      20 0.5947E-01
+      22 0.5947E-01
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.76822759E-01  2.0000000     ) :: electrostatics
+StatElecSolver:  Solve (s)             :   46.449591999999967
+StatElecSolver:  Result Norm   :    7.6822758776114525E-002
+StatElecSolver:  Relative Change :    2.0000000000000000
+ComputeChange: SS (ITER=1) (NRM,RELC): ( 0.76822759E-01  2.0000000     ) :: electrostatics
+SaveResult: -----------------------------------------
+SaveResult: Saving results to file: elmer_mesh/case.result
+SaveResult: Done writing results file
+SaveResult: -----------------------------------------
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving with prefix: case
+CreateListForSaving: Field Variables for Saving
+ResultOutputSolver: Saving in unstructured VTK XML (.vtu) format
+VtuOutputSolver: Saving results in VTK XML format with prefix: case
+VtuOutputSolver: Saving number of partitions: 1
+ResultOutputSolver: -------------------------------------
+MAIN: *** Elmer Solver: ALL DONE ***
+MAIN: The end
+SOLVER TOTAL TIME(CPU,REAL):       369.04      146.87
+ELMER SOLVER FINISHED AT: 2026/11/26 23:56:30
+
+
+--- elmersolver_zcheck.log: last 100 lines ---
+ELMER SOLVER (v 26.2) STARTED AT: 2026/11/27 00:16:51
+ParCommInit: Initialize #PEs: 1
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+MAIN: This program is free software licensed under (L)GPL
+MAIN: Copyright 1st April 1995 - , CSC - IT Center for Science Ltd.
+MAIN: Webpage http://www.csc.fi/elmer, Email elmeradm@csc.fi
+MAIN: Version: 26.2-master (Rev: 9361d60, Compiled: 2026-11-24)
+MAIN:  Running one task without MPI parallelization.
+MAIN:  Running in parallel with 8 threads per task.
+MAIN:  Lua interpreter linked in.
+MAIN: =============================================================
+MAIN: 
+MAIN: 
+MAIN: -------------------------------------
+MAIN: Reading Model: case_zcheck.sif
+LoadInputFile: Scanning input file: case_zcheck.sif
+LoadInputFile: Scanning only size info
+LoadInputFile: First time visiting
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Loading input file: case_zcheck.sif
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Number of BCs: 8
+WARNING:: LoadInputFile: Entry missing for: Boundary Condition 5
+WARNING:: LoadInputFile: Entry missing for: Boundary Condition 6
+LoadInputFile: Number of Body Forces: 0
+LoadInputFile: Number of Initial Conditions: 0
+LoadInputFile: Number of Materials: 3
+LoadInputFile: Number of Equations: 1
+LoadInputFile: Number of Solvers: 1
+LoadInputFile: Number of Bodies: 3
+ElmerMeshReader: Base mesh name: ./elmer_mesh
+LoadMesh: Elapsed REAL time:    22.3239 (s)
+MAIN: -------------------------------------
+AddVtuOutputSolverHack: Adding ResultOutputSolver to write VTU output in file: case_zcheck
+OptimizeBandwidth: Initial bandwidth for electrostatics: 4749957
+OptimizeBandwidth: Optimized bandwidth for electrostatics: 175393
+MAIN: Number of timesteps to be saved: 1
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            1
+MAIN: -------------------------------------
+MAIN: 
+StatElecSolver: -------------------------------------
+StatElecSolver: Electrostatics solver:
+StatElecSolver: -------------------------------------
+StatElecSolver:    Assembly:   0 % done
+StatElecSolver:    Assembly:   1 % done
+StatElecSolver:    Assembly:   2 % done
+
+...
+StatElecSolver:    Assembly:   2 % done
+StatElecSolver:    Assembly:   3 % done
+StatElecSolver:    Assembly:   3 % done
+StatElecSolver:    Assembly:   4 % done
+StatElecSolver:    Assembly:   5 % done
+StatElecSolver:    Assembly:   6 % done
+StatElecSolver:    Assembly:   6 % done
+StatElecSolver:    Assembly:   7 % done
+StatElecSolver:    Assembly:   8 % done
+StatElecSolver:    Assembly:   9 % done
+StatElecSolver:    Assembly:   9 % done
+StatElecSolver:    Assembly:  10 % done
+StatElecSolver:    Assembly:  11 % done
+StatElecSolver:    Assembly:  12 % done
+StatElecSolver:  Assembly (s)          :   139.77076299999999
+      10 0.5947E-01
+      20 0.5947E-01
+      21 0.5947E-01
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.76822759E-01  2.0000000     ) :: electrostatics
+StatElecSolver:  Solve (s)             :   43.471109000000013
+StatElecSolver:  Result Norm   :    7.6822758776083577E-002
+StatElecSolver:  Relative Change :    2.0000000000000000
+ComputeChange: SS (ITER=1) (NRM,RELC): ( 0.76822759E-01  2.0000000     ) :: electrostatics
+SaveResult: -----------------------------------------
+SaveResult: Saving results to file: elmer_mesh/case_zcheck.result
+SaveResult: Done writing results file
+SaveResult: -----------------------------------------
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving with prefix: case_zcheck
+CreateListForSaving: Field Variables for Saving
+ResultOutputSolver: Saving in unstructured VTK XML (.vtu) format
+VtuOutputSolver: Saving results in VTK XML format with prefix: case_zcheck
+VtuOutputSolver: Saving number of partitions: 1
+ResultOutputSolver: -------------------------------------
+MAIN: *** Elmer Solver: ALL DONE ***
+MAIN: The end
+SOLVER TOTAL TIME(CPU,REAL):       363.88      146.42
+ELMER SOLVER FINISHED AT: 2026/11/27 00:19:17
+
+Nodes=4,874,191 tetrahedra=29,753,500 boundary triangles=1,235,642
+Actual bounds: [-105.9995 -100.      -11.3125] [105.9995 100.      10.5175]
+Checked tetrahedra: 5,000,000/29,753,500
+Checked tetrahedra: 10,000,000/29,753,500
+Checked tetrahedra: 15,000,000/29,753,500
+Checked tetrahedra: 20,000,000/29,753,500
+Checked tetrahedra: 25,000,000/29,753,500
+Checked tetrahedra: 29,753,500/29,753,500
+Body counts: {1: 16937013, 2: 11581323, 3: 1235164}
+Misplaced tetrahedra: {2: 0, 1: 0, 3: 0}
+
+BC counts, invalid faces, parent material pairs, bounds (mm):
+BC 1: n=46,162; bad=0; parents={(0, 1): 22140, (0, 2): 22178, (0, 3): 1844}; min=[-0.5995 -5.     -0.0075]; max=[0.5995 5.     0.0075]
+BC 2: n=292,236; bad=0; parents={(0, 1): 140158, (0, 2): 140142, (0, 3): 11936}; min=[-105.9995   -5.       -0.8225]; max=[1.059995e+02 5.000000e+00 7.500000e-03]
+BC 3: n=31,772; bad=0; parents={(0, 1): 31772}; min=[-105.9995 -100.       10.5175]; max=[105.9995 100.      10.5175]
+BC 4: n=31,806; bad=0; parents={(0, 1): 31806}; min=[-105.9995 -100.      -11.3125]; max=[105.9995 100.     -11.3125]
+BC 5: n=3,880; bad=0; parents={(0, 3): 450, (0, 1): 3166, (0, 2): 264}; min=[-105.9995 -100.      -11.3125]; max=[-105.9995  100.       10.5175]
+BC 6: n=3,880; bad=0; parents={(0, 3): 450, (0, 1): 3168, (0, 2): 262}; min=[ 105.9995 -100.      -11.3125]; max=[105.9995 100.      10.5175]
+BC 7: n=4,296; bad=0; parents={(0, 3): 476, (0, 1): 3344, (0, 2): 476}; min=[-105.9995 -100.      -11.3125]; max=[ 105.9995 -100.       10.5175]
+BC 8: n=4,296; bad=0; parents={(0, 3): 476, (0, 1): 3344, (0, 2): 476}; min=[-105.9995  100.      -11.3125]; max=[105.9995 100.      10.5175]
+BC 9: n=817,314; bad=0; parents={(1, 3): 408598, (2, 3): 408716}; min=[-105.9995 -100.       -0.8225]; max=[1.059995e+02 1.000000e+02 7.500000e-03]
+First invalid examples: {}
+Nodes shared by 1 V and 0 V boundaries: 0
+GEOMETRIC AUDIT: PASS

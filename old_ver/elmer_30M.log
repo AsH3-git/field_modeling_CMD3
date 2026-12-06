@@ -1,0 +1,209 @@
+
+======================================================================
+[ЭТАП 3a] Проверка готовых физических групп MSH 2.2 (без переклассификации)
+======================================================================
+[INFO] Bodies: {2: 11581323, 1: 16937013, 3: 1235164}; BC: {2: 292236, 1: 46162, 5: 3880, 7: 4296, 9: 817314, 6: 3880, 8: 4296, 4: 31806, 3: 31772}
+
+======================================================================
+[ЭТАП 3b] Конвертация MSH -> Elmer mesh
+======================================================================
+[CMD] /usr/bin/ElmerGrid 14 2 /home/ash3/fem_detector_v4/mesh_hybrid.msh -out /home/ash3/fem_detector_v4/elmer_mesh -removelowdim -removeunused
+[LOG] /home/ash3/fem_detector_v4/elmergrid.log
+==================================================================
+ElmerGrid mesh conversion and manipulation utility, Welcome!
+Version: 26.2-master (Rev: 9361d60, Compiled: 2026-11-24)
+This program is free software licensed under GPL
+==================================================================
+Elmergrid reading in-line arguments
+Lower dimensional boundaries will be removed
+Nodes that do not appear in any element will be removed
+Output will be saved to file /home/ash3/fem_detector_v4/elmer_mesh.
+
+Elmergrid loading data:
+-----------------------
+Format chosen using the first line: $MeshFormat
+Gmsh input file format is type   2.2 in ASCII.
+Loading mesh in Gmsh format 2.0 from file /home/ash3/fem_detector_v4/mesh_hybrid.msh
+Allocating for 4874191 knots and 30989142 elements.
+Moving bulk elements to boundary elements
+Leading bulk elementtype is 504
+Trailing bulk elementtype is 303
+There are 1235642 (out of 30989142) lower dimensional elements.
+Node 2544003 belongs to maximum of 90 elements
+Found 817314 side elements that have two parents.
+Found correctly 1235642 side elements.
+Parent elements were reordered up to index 29753500.
+Moved 29753500 elements (out of 30989142) to new positions
+Successfully read the mesh from the Gmsh input file.
+Using physical numbering of entities
+
+Elmergrid creating and manipulating meshes:
+-------------------------------------------
+Removing lower dimensional boundaries
+Maximum elementtype is 504 and dimension 3
+Minimum elementtype is 504 and dimension 3
+Removed 0 (out of 1235642) less than 2D boundary elements
+All 4874191 nodes were used by the mesh elements
+Bounding box of all nodes in mesh:
+X:[-105.999,105.999] Y:[-100,100] Z:[-11.3125,10.5175]
+
+Notice: the longest bounding box side length of [211.999] is greater than 50.
+ElmerGUI includes a library of material properties, defined in SI units.  If using ElmerGUI, 
+then the geometry is expected to have meters as length.  Geometry that exceeds 50 meters 
+in length or width or height may not be intended.  Many Geometry generators assume 
+millimeters as the basic unit of length.  Scaling the geometry from millimeters to meters 
+may be the desired action.  For more help, search the Elmer users forum for posts 
+about SI units, or for posts about Coordinate Scaling.
+Scaling can be accomplished in at least three ways, as follows:
+ 1. Define the original geometry in meters, not millimeters.
+ 2. Call ElmerGrid with -scale 0.001 0.001 0.001 as an option.
+ 3. Add Coordinate Scaling = 0.001 to the simulation section of the sif file.
+If using Elmer to analyze large geometry, such as a glacier, then ignore this notice.
+
+Calculate Mesh Pieces in mesh:
+There is a single piece in the mesh, so the mesh is conforming.
+
+Elmergrid saving data with method 2:
+-------------------------------------
+Saving mesh in ElmerSolver format to directory /home/ash3/fem_detector_v4/elmer_mesh.
+Reusing an existing directory
+Saving 4874191 coordinates to mesh.nodes.
+Saving 29753500 element topologies to mesh.elements.
+Saving boundary elements to mesh.boundary.
+Saving header info to mesh.header.
+Saving names info to mesh.names.
+Saving entities info to entities.sif.
+
+Thank you for using Elmergrid!
+Send bug reports and feature wishes to elmeradm@csc.fi
+[INFO] Elmer mesh: 4,874,191 узлов, 29,753,500 тетраэдров, 1,235,642 граней
+
+======================================================================
+[ЭТАП 3c] Создание SIF: электростатика и встроенный вывод VTU
+======================================================================
+[SUCCESS] /home/ash3/fem_detector_v4/case.sif
+
+======================================================================
+[ЭТАП 3d] Запуск ElmerSolver
+======================================================================
+[CMD] /usr/bin/ElmerSolver case.sif
+[LOG] /home/ash3/fem_detector_v4/elmersolver.log
+ELMER SOLVER (v 26.2) STARTED AT: 2026/11/26 23:54:03
+ParCommInit: Initialize #PEs: 1
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+MAIN: This program is free software licensed under (L)GPL
+MAIN: Copyright 1st April 1995 - , CSC - IT Center for Science Ltd.
+MAIN: Webpage http://www.csc.fi/elmer, Email elmeradm@csc.fi
+MAIN: Version: 26.2-master (Rev: 9361d60, Compiled: 2026-11-24)
+MAIN:  Running one task without MPI parallelization.
+MAIN:  Running in parallel with 8 threads per task.
+MAIN:  Lua interpreter linked in.
+MAIN: =============================================================
+MAIN: 
+MAIN: 
+MAIN: -------------------------------------
+MAIN: Reading Model: case.sif
+LoadInputFile: Scanning input file: case.sif
+LoadInputFile: Scanning only size info
+LoadInputFile: First time visiting
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Loading input file: case.sif
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Number of BCs: 8
+WARNING:: LoadInputFile: Entry missing for: Boundary Condition 5
+WARNING:: LoadInputFile: Entry missing for: Boundary Condition 6
+LoadInputFile: Number of Body Forces: 0
+LoadInputFile: Number of Initial Conditions: 0
+LoadInputFile: Number of Materials: 3
+LoadInputFile: Number of Equations: 1
+LoadInputFile: Number of Solvers: 1
+LoadInputFile: Number of Bodies: 3
+ElmerMeshReader: Base mesh name: ./elmer_mesh
+LoadMesh: Elapsed REAL time:    21.8065 (s)
+MAIN: -------------------------------------
+AddVtuOutputSolverHack: Adding ResultOutputSolver to write VTU output in file: case
+OptimizeBandwidth: Initial bandwidth for electrostatics: 4749957
+OptimizeBandwidth: Optimized bandwidth for electrostatics: 175393
+MAIN: Number of timesteps to be saved: 1
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            1
+MAIN: -------------------------------------
+MAIN: 
+StatElecSolver: -------------------------------------
+StatElecSolver: Electrostatics solver:
+StatElecSolver: -------------------------------------
+StatElecSolver:    Assembly:   0 % done
+StatElecSolver:    Assembly:   1 % done
+StatElecSolver:    Assembly:   1 % done
+StatElecSolver:    Assembly:   2 % done
+StatElecSolver:    Assembly:   3 % done
+StatElecSolver:    Assembly:   3 % done
+StatElecSolver:    Assembly:   4 % done
+StatElecSolver:    Assembly:   5 % done
+StatElecSolver:    Assembly:   6 % done
+StatElecSolver:    Assembly:   6 % done
+StatElecSolver:    Assembly:   7 % done
+StatElecSolver:    Assembly:   8 % done
+StatElecSolver:    Assembly:   9 % done
+StatElecSolver:    Assembly:   9 % done
+StatElecSolver:    Assembly:  10 % done
+StatElecSolver:    Assembly:  10 % done
+StatElecSolver:    Assembly:  11 % done
+StatElecSolver:    Assembly:  11 % done
+StatElecSolver:  Assembly (s)          :   141.02710500000001
+      10 0.5947E-01
+      20 0.5947E-01
+      22 0.5947E-01
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.76822759E-01  2.0000000     ) :: electrostatics
+StatElecSolver:  Solve (s)             :   46.449591999999967
+StatElecSolver:  Result Norm   :    7.6822758776114525E-002
+StatElecSolver:  Relative Change :    2.0000000000000000
+ComputeChange: SS (ITER=1) (NRM,RELC): ( 0.76822759E-01  2.0000000     ) :: electrostatics
+SaveResult: -----------------------------------------
+SaveResult: Saving results to file: elmer_mesh/case.result
+SaveResult: Done writing results file
+SaveResult: -----------------------------------------
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving with prefix: case
+CreateListForSaving: Field Variables for Saving
+ResultOutputSolver: Saving in unstructured VTK XML (.vtu) format
+VtuOutputSolver: Saving results in VTK XML format with prefix: case
+VtuOutputSolver: Saving number of partitions: 1
+ResultOutputSolver: -------------------------------------
+MAIN: *** Elmer Solver: ALL DONE ***
+MAIN: The end
+SOLVER TOTAL TIME(CPU,REAL):       369.04      146.87
+ELMER SOLVER FINISHED AT: 2026/11/26 23:56:30
+
+======================================================================
+[ЭТАП 3e] Проверка результатов VTU
+======================================================================
+[SUCCESS] VTU: /home/ash3/fem_detector_v4/elmer_mesh/case_t0001.vtu (1083.10 MiB)
+[INFO] paraview /home/ash3/fem_detector_v4/elmer_mesh/case_t0001.vtu
+[SUCCESS] Этап 3 завершён: получен новый VTU.
+	Command being timed: "env OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores python3 -u strip_elmer.py"
+	User time (seconds): 432.74
+	System time (seconds): 103.37
+	Percent of CPU this job got: 252%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:32.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 17529620
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 389
+	Minor (reclaiming a frame) page faults: 896681
+	Voluntary context switches: 28327787
+	Involuntary context switches: 2955
+	Swaps: 0
+	File system inputs: 67480
+	File system outputs: 6766512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,656 @@
+Info    : [  0%] Fragments                                                                                  Info    : [ 10%] Fragments                                                                                  Info    : [ 20%] Fragments                                                                                  Info    : [ 30%] Fragments                                                                                  Info    : [ 40%] Fragments                                                                                  Info    : [ 50%] Fragments                                                                                  Info    : [ 60%] Fragments                                                                                  Info    : [ 70%] Fragments - Filling splits of vertices                                                                                Info    : [ 80%] Fragments - Making faces                                                                                Info    : [ 90%] Fragments - Looking for internal shapes                                                                                [INFO] BC 1: signal_1V, 6 CAD surfaces
+[INFO] BC 2: ground_0V, 28 CAD surfaces
+[INFO] BC 3: open_zmax, 1 CAD surfaces
+[INFO] BC 4: open_zmin, 1 CAD surfaces
+[INFO] BC 5: xmin_natural, 6 CAD surfaces
+[INFO] BC 6: xmax_natural, 6 CAD surfaces
+[INFO] BC 7: ymin_0V, 5 CAD surfaces
+[INFO] BC 8: ymax_0V, 5 CAD surfaces
+[INFO] BC 9: dielectric_interface, 6 CAD surfaces
+Info    : Writing '/home/ash3/fem_detector_v4/geometry_fragmented.brep'...
+Info    : Done writing '/home/ash3/fem_detector_v4/geometry_fragmented.brep'
+[INFO] Mesh attempt 1/3; size factor=0.7
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 51 (Line)
+Info    : [  0%] Meshing curve 49 (Line)
+Info    : [  0%] Meshing curve 55 (Line)
+Info    : [  0%] Meshing curve 50 (Line)
+Info    : [ 10%] Meshing curve 57 (Line)
+Info    : [  0%] Meshing curve 56 (Line)
+Info    : [ 10%] Meshing curve 58 (Line)
+Info    : [  0%] Meshing curve 52 (Line)
+Info    : [  0%] Meshing curve 53 (Line)
+Info    : [  0%] Meshing curve 54 (Line)
+Info    : [ 10%] Meshing curve 59 (Line)
+Info    : [ 10%] Meshing curve 60 (Line)
+Info    : [ 10%] Meshing curve 61 (Line)
+Info    : [ 10%] Meshing curve 62 (Line)
+Info    : [ 10%] Meshing curve 63 (Line)
+Info    : [ 10%] Meshing curve 64 (Line)
+Info    : [ 10%] Meshing curve 65 (Line)
+Info    : [ 10%] Meshing curve 66 (Line)
+Info    : [ 10%] Meshing curve 67 (Line)
+Info    : [ 10%] Meshing curve 68 (Line)
+Info    : [ 10%] Meshing curve 69 (Line)
+Info    : [ 10%] Meshing curve 70 (Line)
+Info    : [ 10%] Meshing curve 71 (Line)
+Info    : [ 10%] Meshing curve 72 (Line)
+Info    : [ 10%] Meshing curve 73 (Line)
+Info    : [ 10%] Meshing curve 74 (Line)
+Info    : [ 10%] Meshing curve 75 (Line)
+Info    : [ 10%] Meshing curve 76 (Line)
+Info    : [ 10%] Meshing curve 77 (Line)
+Info    : [ 10%] Meshing curve 78 (Line)
+Info    : [ 10%] Meshing curve 79 (Line)
+Info    : [ 10%] Meshing curve 80 (Line)
+Info    : [ 10%] Meshing curve 81 (Line)
+Info    : [ 10%] Meshing curve 82 (Line)
+Info    : [ 10%] Meshing curve 83 (Line)
+Info    : [ 10%] Meshing curve 84 (Line)
+Info    : [ 10%] Meshing curve 85 (Line)
+Info    : [ 10%] Meshing curve 87 (Line)
+Info    : [ 10%] Meshing curve 86 (Line)
+Info    : [ 30%] Meshing curve 88 (Line)
+Info    : [ 30%] Meshing curve 89 (Line)
+Info    : [ 30%] Meshing curve 90 (Line)
+Info    : [ 30%] Meshing curve 91 (Line)
+Info    : [ 30%] Meshing curve 92 (Line)
+Info    : [ 30%] Meshing curve 93 (Line)
+Info    : [ 30%] Meshing curve 94 (Line)
+Info    : [ 30%] Meshing curve 95 (Line)
+Info    : [ 30%] Meshing curve 96 (Line)
+Info    : [ 30%] Meshing curve 97 (Line)
+Info    : [ 30%] Meshing curve 98 (Line)
+Info    : [ 30%] Meshing curve 99 (Line)
+Info    : [ 30%] Meshing curve 100 (Line)
+Info    : [ 30%] Meshing curve 101 (Line)
+Info    : [ 30%] Meshing curve 102 (Line)
+Info    : [ 30%] Meshing curve 103 (Line)
+Info    : [ 30%] Meshing curve 104 (Line)
+Info    : [ 30%] Meshing curve 105 (Line)
+Info    : [ 30%] Meshing curve 106 (Line)
+Info    : [ 30%] Meshing curve 107 (Line)
+Info    : [ 30%] Meshing curve 108 (Line)
+Info    : [ 30%] Meshing curve 109 (Line)
+Info    : [ 30%] Meshing curve 110 (Line)
+Info    : [ 30%] Meshing curve 111 (Line)
+Info    : [ 30%] Meshing curve 112 (Line)
+Info    : [ 30%] Meshing curve 113 (Line)
+Info    : [ 50%] Meshing curve 114 (Line)
+Info    : [ 50%] Meshing curve 115 (Line)
+Info    : [ 50%] Meshing curve 116 (Line)
+Info    : [ 50%] Meshing curve 117 (Line)
+Info    : [ 50%] Meshing curve 118 (Line)
+Info    : [ 60%] Meshing curve 119 (Line)
+Info    : [ 60%] Meshing curve 120 (Line)
+Info    : [ 60%] Meshing curve 121 (Line)
+Info    : [ 60%] Meshing curve 122 (Line)
+Info    : [ 60%] Meshing curve 123 (Line)
+Info    : [ 60%] Meshing curve 124 (Line)
+Info    : [ 60%] Meshing curve 125 (Line)
+Info    : [ 60%] Meshing curve 126 (Line)
+Info    : [ 60%] Meshing curve 127 (Line)
+Info    : [ 60%] Meshing curve 128 (Line)
+Info    : [ 60%] Meshing curve 129 (Line)
+Info    : [ 60%] Meshing curve 130 (Line)
+Info    : [ 60%] Meshing curve 131 (Line)
+Info    : [ 60%] Meshing curve 132 (Line)
+Info    : [ 60%] Meshing curve 133 (Line)
+Info    : [ 60%] Meshing curve 134 (Line)
+Info    : [ 60%] Meshing curve 135 (Line)
+Info    : [ 60%] Meshing curve 136 (Line)
+Info    : [ 60%] Meshing curve 137 (Line)
+Info    : [ 60%] Meshing curve 138 (Line)
+Info    : [ 60%] Meshing curve 139 (Line)
+Info    : [ 60%] Meshing curve 140 (Line)
+Info    : [ 60%] Meshing curve 141 (Line)
+Info    : [ 60%] Meshing curve 142 (Line)
+Info    : [ 60%] Meshing curve 143 (Line)
+Info    : [ 60%] Meshing curve 144 (Line)
+Info    : [ 60%] Meshing curve 145 (Line)
+Info    : [ 60%] Meshing curve 146 (Line)
+Info    : [ 60%] Meshing curve 147 (Line)
+Info    : [ 60%] Meshing curve 148 (Line)
+Info    : [ 60%] Meshing curve 149 (Line)
+Info    : [ 60%] Meshing curve 150 (Line)
+Info    : [ 60%] Meshing curve 151 (Line)
+Info    : [ 60%] Meshing curve 152 (Line)
+Info    : [ 60%] Meshing curve 153 (Line)
+Info    : [ 60%] Meshing curve 154 (Line)
+Info    : [ 60%] Meshing curve 155 (Line)
+Info    : [ 60%] Meshing curve 156 (Line)
+Info    : [ 60%] Meshing curve 157 (Line)
+Info    : [ 60%] Meshing curve 158 (Line)
+Info    : [ 60%] Meshing curve 159 (Line)
+Info    : [ 60%] Meshing curve 160 (Line)
+Info    : [ 60%] Meshing curve 161 (Line)
+Info    : [ 60%] Meshing curve 162 (Line)
+Info    : [ 60%] Meshing curve 163 (Line)
+Info    : [ 60%] Meshing curve 164 (Line)
+Info    : [ 60%] Meshing curve 165 (Line)
+Info    : [ 60%] Meshing curve 166 (Line)
+Info    : [ 60%] Meshing curve 167 (Line)
+Info    : [ 60%] Meshing curve 168 (Line)
+Info    : Done meshing 1D (Wall 0.0180859s, CPU 0.121702s)
+Info    : Meshing 2D...
+Info    : [  0%] Meshing surface 32 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 26 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 27 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 25 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 28 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 29 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 31 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 30 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 33 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 34 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 35 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 36 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 37 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 38 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 39 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 40 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 41 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 42 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 43 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 44 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 45 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 46 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 47 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 48 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 49 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 50 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 51 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 52 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 53 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 54 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 55 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 56 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 57 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 58 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 59 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 60 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 61 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 62 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 63 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 64 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 65 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 66 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 67 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 68 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 69 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 70 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 71 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 72 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 73 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 74 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 75 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 76 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 77 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 78 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 79 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 80 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 81 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 82 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 83 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 84 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 85 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 86 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 87 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 88 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 89 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 90 (Plane, Frontal-Delaunay)
+Info    : Done meshing 2D (Wall 2.52548s, CPU 14.116s)
+Info    : Meshing 3D...
+Info    : 3D Meshing 6 volumes with 1 connected component
+Info    : Input mesh hash 6ce9bc1be74c61ae
+Info    : Creating an empty mesh with 442387 vertices
+Info    : Initialization of tet. mesh
+Info    : Delaunay of     442383 points on   8 threads - mesh.nvert: 4         
+Info    : Recovering 72822 missing facet(s)
+Info    : Recover Delaunay
+Info    : Steiner(s) point(s) were inserted
+Info    : 6 out of 11 volumes will be refined
+Info    : All volumes of the BRep were found and colorized accordingly
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    1070278 points on   8 threads - mesh.nvert: 442389    
+Info    :           -     828495 points filtered
+Info    :           =     241783 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    1775320 points on   8 threads - mesh.nvert: 684172    
+Info    :           -    1266081 points filtered
+Info    :           =     509239 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    1729740 points on   8 threads - mesh.nvert: 1193411   
+Info    :           -    1179800 points filtered
+Info    :           =     549940 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    1453266 points on   8 threads - mesh.nvert: 1743351   
+Info    :           -     898113 points filtered
+Info    :           =     555153 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    1496669 points on   8 threads - mesh.nvert: 2298504   
+Info    :           -    1000356 points filtered
+Info    :           =     496313 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of     431128 points on   8 threads - mesh.nvert: 2794817   
+Info    :           -     245152 points filtered
+Info    :           =     185976 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of      55335 points on   8 threads - mesh.nvert: 2980793   
+Info    :           -      22180 points filtered
+Info    :           =      33155 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of       5697 points on   2 threads - mesh.nvert: 3013948   
+Info    :           -       2414 points filtered
+Info    :           =       3283 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of        692 points on   1 threads - mesh.nvert: 3017231   
+Info    :           -        400 points filtered
+Info    :           =        292 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of        101 points on   1 threads - mesh.nvert: 3017523   
+Info    :           -         63 points filtered
+Info    :           =         38 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of         17 points on   1 threads - mesh.nvert: 3017561   
+Info    :           -         14 points filtered
+Info    :           =          3 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Improving     934565 tet. on   8 thrd (S & ER)
+Info    : Improving     304643 tet. on   8 thrd (S & ER)
+Info    : Improving     279885 tet. on   8 thrd (S & ER)
+Info    : Improving     274633 tet. on   8 thrd (S & ER)
+Info    : Improving     272428 tet. on   8 thrd (S & ER)
+Info    : Improving     271408 tet. on   8 thrd (S & ER)
+Info    : Improving     270914 tet. on   8 thrd (GSC)
+Info    : Improving     263320 tet. on   8 thrd (S & ER)
+Info    : Improving     260793 tet. on   8 thrd (S & ER)
+Info    : Improving     259735 tet. on   8 thrd (S & ER)
+Info    : Improving     259259 tet. on   8 thrd (S & ER)
+Info    : Improving     259108 tet. on   8 thrd (S & ER)
+Info    : Improving     259037 tet. on   8 thrd (S & ER)
+Info    : Improving     258988 tet. on   8 thrd (GSC)
+Info    : Improving     258729 tet. on   8 thrd (S & ER)
+Info    : Improving     257978 tet. on   8 thrd (S & ER)
+Info    : Improving     257692 tet. on   8 thrd (S & ER)
+Info    : Improving     257587 tet. on   8 thrd (S & ER)
+Info    : Improving     257557 tet. on   8 thrd (GSC)
+Info    : Improving     257470 tet. on   8 thrd (S & ER)
+Info    : Improving     257299 tet. on   8 thrd (S & ER)
+Info    : Improving     257241 tet. on   8 thrd (S & ER)
+Info    : Improving     257212 tet. on   8 thrd (GSC)
+Info    : Improving     257174 tet. on   8 thrd (S & ER)
+Info    : Improving     257103 tet. on   8 thrd (S & ER)
+Info    : Improving     257081 tet. on   8 thrd (S & ER)
+Info    : Improving     257070 tet. on   8 thrd (GSC)
+Info    : Improving     257066 tet. on   8 thrd (S & ER)
+Info    : Improving     257055 tet. on   8 thrd (S & ER)
+Info    : Improving     257053 tet. on   8 thrd (GSC)
+Info    : Improving     257062 tet. on   8 thrd (S & ER)
+Info    : Improving     257056 tet. on   8 thrd (S & ER)
+Info    : Improving     257050 tet. on   8 thrd (GSC)
+Info    : Improving     257046 tet. on   8 thrd (S & ER)
+Info    : Improving     257047 tet. on   8 thrd (S & ER)
+Info    : Improving     257047 tet. on   8 thrd (GSC)
+Info    : Improving     257047 tet. on   8 thrd (S & ER)
+Info    :  	Final tet. mesh contains 18752808 tetrahedra
+Info    :  	Final tet. mesh contains 3017564 vertices
+Info    : tEmptyMesh  	 = 	    1.373
+Info    : tVerifyBnd  	 = 	    0.128
+Info    : tBndRecovery	 = 	    6.173
+Info    : tConvertMesh	 = 	    0.206
+Info    : tRefine     	 = 	   11.336
+Info    : tOptimize   	 = 	  127.351
+Info    : Done meshing 3D (Wall 150.36s, CPU 762.952s)
+Info    : 3017562 nodes 19220214 elements
+Info    : Writing '/home/ash3/fem_detector_v4/mesh_candidate.msh'...
+Info    : Done writing '/home/ash3/fem_detector_v4/mesh_candidate.msh'
+[INFO] nodes=3,017,562, tetrahedra=18,318,172, triangles=892,930
+[INFO] Mesh attempt 2/3; size factor=0.59386
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 49 (Line)
+Info    : [  0%] Meshing curve 51 (Line)
+Info    : [  0%] Meshing curve 53 (Line)
+Info    : [  0%] Meshing curve 54 (Line)
+Info    : [  0%] Meshing curve 52 (Line)
+Info    : [  0%] Meshing curve 56 (Line)
+Info    : [  0%] Meshing curve 55 (Line)
+Info    : [ 10%] Meshing curve 57 (Line)
+Info    : [ 10%] Meshing curve 58 (Line)
+Info    : [ 10%] Meshing curve 59 (Line)
+Info    : [ 10%] Meshing curve 60 (Line)
+Info    : [ 10%] Meshing curve 61 (Line)
+Info    : [ 10%] Meshing curve 50 (Line)
+Info    : [ 10%] Meshing curve 62 (Line)
+Info    : [ 10%] Meshing curve 63 (Line)
+Info    : [ 10%] Meshing curve 64 (Line)
+Info    : [ 10%] Meshing curve 65 (Line)
+Info    : [ 10%] Meshing curve 66 (Line)
+Info    : [ 10%] Meshing curve 67 (Line)
+Info    : [ 20%] Meshing curve 68 (Line)
+Info    : [ 20%] Meshing curve 69 (Line)
+Info    : [ 20%] Meshing curve 70 (Line)
+Info    : [ 20%] Meshing curve 71 (Line)
+Info    : [ 20%] Meshing curve 72 (Line)
+Info    : [ 20%] Meshing curve 73 (Line)
+Info    : [ 20%] Meshing curve 74 (Line)
+Info    : [ 20%] Meshing curve 75 (Line)
+Info    : [ 20%] Meshing curve 76 (Line)
+Info    : [ 20%] Meshing curve 77 (Line)
+Info    : [ 20%] Meshing curve 78 (Line)
+Info    : [ 20%] Meshing curve 79 (Line)
+Info    : [ 20%] Meshing curve 80 (Line)
+Info    : [ 20%] Meshing curve 81 (Line)
+Info    : [ 20%] Meshing curve 82 (Line)
+Info    : [ 20%] Meshing curve 83 (Line)
+Info    : [ 20%] Meshing curve 84 (Line)
+Info    : [ 20%] Meshing curve 85 (Line)
+Info    : [ 20%] Meshing curve 86 (Line)
+Info    : [ 20%] Meshing curve 87 (Line)
+Info    : [ 20%] Meshing curve 88 (Line)
+Info    : [ 20%] Meshing curve 89 (Line)
+Info    : [ 30%] Meshing curve 90 (Line)
+Info    : [ 30%] Meshing curve 91 (Line)
+Info    : [ 30%] Meshing curve 92 (Line)
+Info    : [ 30%] Meshing curve 93 (Line)
+Info    : [ 30%] Meshing curve 94 (Line)
+Info    : [ 30%] Meshing curve 95 (Line)
+Info    : [ 30%] Meshing curve 96 (Line)
+Info    : [ 30%] Meshing curve 97 (Line)
+Info    : [ 30%] Meshing curve 98 (Line)
+Info    : [ 30%] Meshing curve 99 (Line)
+Info    : [ 30%] Meshing curve 100 (Line)
+Info    : [ 30%] Meshing curve 101 (Line)
+Info    : [ 30%] Meshing curve 102 (Line)
+Info    : [ 30%] Meshing curve 103 (Line)
+Info    : [ 30%] Meshing curve 104 (Line)
+Info    : [ 30%] Meshing curve 105 (Line)
+Info    : [ 30%] Meshing curve 106 (Line)
+Info    : [ 30%] Meshing curve 107 (Line)
+Info    : [ 30%] Meshing curve 108 (Line)
+Info    : [ 30%] Meshing curve 109 (Line)
+Info    : [ 30%] Meshing curve 110 (Line)
+Info    : [ 30%] Meshing curve 111 (Line)
+Info    : [ 30%] Meshing curve 112 (Line)
+Info    : [ 30%] Meshing curve 113 (Line)
+Info    : [ 30%] Meshing curve 114 (Line)
+Info    : [ 30%] Meshing curve 115 (Line)
+Info    : [ 30%] Meshing curve 116 (Line)
+Info    : [ 30%] Meshing curve 117 (Line)
+Info    : [ 60%] Meshing curve 118 (Line)
+Info    : [ 60%] Meshing curve 119 (Line)
+Info    : [ 60%] Meshing curve 120 (Line)
+Info    : [ 60%] Meshing curve 121 (Line)
+Info    : [ 60%] Meshing curve 122 (Line)
+Info    : [ 60%] Meshing curve 123 (Line)
+Info    : [ 60%] Meshing curve 124 (Line)
+Info    : [ 60%] Meshing curve 125 (Line)
+Info    : [ 60%] Meshing curve 126 (Line)
+Info    : [ 60%] Meshing curve 127 (Line)
+Info    : [ 60%] Meshing curve 128 (Line)
+Info    : [ 60%] Meshing curve 129 (Line)
+Info    : [ 60%] Meshing curve 130 (Line)
+Info    : [ 60%] Meshing curve 131 (Line)
+Info    : [ 60%] Meshing curve 132 (Line)
+Info    : [ 60%] Meshing curve 133 (Line)
+Info    : [ 60%] Meshing curve 134 (Line)
+Info    : [ 60%] Meshing curve 135 (Line)
+Info    : [ 60%] Meshing curve 136 (Line)
+Info    : [ 60%] Meshing curve 137 (Line)
+Info    : [ 60%] Meshing curve 138 (Line)
+Info    : [ 60%] Meshing curve 139 (Line)
+Info    : [ 60%] Meshing curve 140 (Line)
+Info    : [ 60%] Meshing curve 141 (Line)
+Info    : [ 60%] Meshing curve 142 (Line)
+Info    : [ 60%] Meshing curve 143 (Line)
+Info    : [ 60%] Meshing curve 144 (Line)
+Info    : [ 60%] Meshing curve 145 (Line)
+Info    : [ 60%] Meshing curve 146 (Line)
+Info    : [ 60%] Meshing curve 147 (Line)
+Info    : [ 60%] Meshing curve 148 (Line)
+Info    : [ 60%] Meshing curve 149 (Line)
+Info    : [ 60%] Meshing curve 150 (Line)
+Info    : [ 60%] Meshing curve 151 (Line)
+Info    : [ 60%] Meshing curve 152 (Line)
+Info    : [ 60%] Meshing curve 153 (Line)
+Info    : [ 60%] Meshing curve 154 (Line)
+Info    : [ 60%] Meshing curve 155 (Line)
+Info    : [ 60%] Meshing curve 156 (Line)
+Info    : [ 60%] Meshing curve 157 (Line)
+Info    : [ 60%] Meshing curve 158 (Line)
+Info    : [ 60%] Meshing curve 159 (Line)
+Info    : [ 60%] Meshing curve 160 (Line)
+Info    : [ 60%] Meshing curve 161 (Line)
+Info    : [ 60%] Meshing curve 162 (Line)
+Info    : [ 60%] Meshing curve 163 (Line)
+Info    : [ 60%] Meshing curve 164 (Line)
+Info    : [ 60%] Meshing curve 165 (Line)
+Info    : [ 60%] Meshing curve 166 (Line)
+Info    : [ 60%] Meshing curve 167 (Line)
+Info    : [ 60%] Meshing curve 168 (Line)
+Info    : Done meshing 1D (Wall 0.0183348s, CPU 0.144229s)
+Info    : Meshing 2D...
+Info    : [  0%] Meshing surface 29 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 25 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 27 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 30 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 31 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 28 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 26 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 32 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 33 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 34 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 35 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 36 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 37 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 38 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 39 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 40 (Plane, Frontal-Delaunay)
+Info    : [  0%] Meshing surface 41 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 42 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 43 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 44 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 45 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 46 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 47 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 48 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 49 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 50 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 51 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 52 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 53 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 54 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 55 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 56 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 57 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 58 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 59 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 60 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 61 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 62 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 63 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 64 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 65 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 66 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 67 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 68 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 69 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 70 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 71 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 72 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 73 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 74 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 75 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 76 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 77 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 78 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 79 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 80 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 81 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 82 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 83 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 84 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 85 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 86 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 87 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 88 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 89 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 90 (Plane, Frontal-Delaunay)
+Info    : Done meshing 2D (Wall 3.59702s, CPU 20.6146s)
+Info    : Meshing 3D...
+Info    : 3D Meshing 6 volumes with 1 connected component
+Info    : Input mesh hash fb686fec942f0850
+Info    : Creating an empty mesh with 613019 vertices
+Info    : Initialization of tet. mesh
+Info    : Delaunay of     613015 points on   8 threads - mesh.nvert: 4         
+Info    : Recovering 93017 missing facet(s)
+Info    : Recover Delaunay
+Info    : Steiner(s) point(s) were inserted
+Info    : 6 out of 11 volumes will be refined
+Info    : All volumes of the BRep were found and colorized accordingly
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    1497452 points on   8 threads - mesh.nvert: 613022    
+Info    :           -    1137798 points filtered
+Info    :           =     359654 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    2684069 points on   8 threads - mesh.nvert: 972676    
+Info    :           -    1879396 points filtered
+Info    :           =     804673 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    2732670 points on   8 threads - mesh.nvert: 1777349   
+Info    :           -    1872248 points filtered
+Info    :           =     860422 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    2101320 points on   8 threads - mesh.nvert: 2637771   
+Info    :           -    1262593 points filtered
+Info    :           =     838727 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    2630796 points on   8 threads - mesh.nvert: 3476498   
+Info    :           -    1744676 points filtered
+Info    :           =     886120 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of    1064521 points on   8 threads - mesh.nvert: 4362618   
+Info    :           -     647125 points filtered
+Info    :           =     417396 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of     145048 points on   8 threads - mesh.nvert: 4780014   
+Info    :           -      60189 points filtered
+Info    :           =      84859 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of      13095 points on   4 threads - mesh.nvert: 4864873   
+Info    :           -       4419 points filtered
+Info    :           =       8676 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of       1011 points on   1 threads - mesh.nvert: 4873549   
+Info    :           -        415 points filtered
+Info    :           =        596 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of         99 points on   1 threads - mesh.nvert: 4874145   
+Info    :           -         56 points filtered
+Info    :           =         43 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Delaunay of         18 points on   1 threads - mesh.nvert: 4874188   
+Info    :           -         12 points filtered
+Info    :           =          6 points added
+Info    : Computing mesh sizes...
+Info    : Done computing mesh sizes
+Info    : Improving    1410174 tet. on   8 thrd (S & ER)
+Info    : Improving     402020 tet. on   8 thrd (S & ER)
+Info    : Improving     366491 tet. on   8 thrd (S & ER)
+Info    : Improving     360304 tet. on   8 thrd (S & ER)
+Info    : Improving     358115 tet. on   8 thrd (S & ER)
+Info    : Improving     357133 tet. on   8 thrd (S & ER)
+Info    : Improving     356677 tet. on   8 thrd (GSC)
+Info    : Improving     346090 tet. on   8 thrd (S & ER)
+Info    : Improving     343835 tet. on   8 thrd (S & ER)
+Info    : Improving     342910 tet. on   8 thrd (S & ER)
+Info    : Improving     342587 tet. on   8 thrd (S & ER)
+Info    : Improving     342445 tet. on   8 thrd (S & ER)
+Info    : Improving     342387 tet. on   8 thrd (GSC)
+Info    : Improving     341828 tet. on   8 thrd (S & ER)
+Info    : Improving     341241 tet. on   8 thrd (S & ER)
+Info    : Improving     341015 tet. on   8 thrd (S & ER)
+Info    : Improving     340928 tet. on   8 thrd (S & ER)
+Info    : Improving     340889 tet. on   8 thrd (GSC)
+Info    : Improving     340742 tet. on   8 thrd (S & ER)
+Info    : Improving     340614 tet. on   8 thrd (S & ER)
+Info    : Improving     340549 tet. on   8 thrd (S & ER)
+Info    : Improving     340528 tet. on   8 thrd (GSC)
+Info    : Improving     340498 tet. on   8 thrd (S & ER)
+Info    : Improving     340471 tet. on   8 thrd (S & ER)
+Info    : Improving     340462 tet. on   8 thrd (S & ER)
+Info    : Improving     340461 tet. on   8 thrd (GSC)
+Info    : Improving     340455 tet. on   8 thrd (S & ER)
+Info    : Improving     340452 tet. on   8 thrd (S & ER)
+Info    : Improving     340447 tet. on   8 thrd (S & ER)
+Info    : Improving     340447 tet. on   8 thrd (GSC)
+Info    : Improving     340443 tet. on   8 thrd (S & ER)
+Info    : Improving     340441 tet. on   8 thrd (S & ER)
+Info    : Improving     340441 tet. on   8 thrd (GSC)
+Info    : Improving     340441 tet. on   8 thrd (S & ER)
+Info    : Improving     340441 tet. on   8 thrd (S & ER)
+Info    : Improving     340441 tet. on   8 thrd (GSC)
+Info    : Improving     340441 tet. on   8 thrd (S & ER)
+Info    : Improving     340441 tet. on   8 thrd (S & ER)
+Info    : Improving     340441 tet. on   8 thrd (GSC)
+Info    : Improving     340441 tet. on   8 thrd (S & ER)
+Info    :  	Final tet. mesh contains 30351656 tetrahedra
+Info    :  	Final tet. mesh contains 4874194 vertices
+Info    : tEmptyMesh  	 = 	    1.859
+Info    : tVerifyBnd  	 = 	    0.163
+Info    : tBndRecovery	 = 	    8.857
+Info    : tConvertMesh	 = 	    0.314
+Info    : tRefine     	 = 	   18.820
+Info    : tOptimize   	 = 	  161.145
+Info    : Done meshing 3D (Wall 197.313s, CPU 1129.26s)
+Info    : 4874191 nodes 30999850 elements
+Info    : Writing '/home/ash3/fem_detector_v4/mesh_candidate.msh'...
+Info    : Done writing '/home/ash3/fem_detector_v4/mesh_candidate.msh'
+[INFO] nodes=4,874,191, tetrahedra=29,753,500, triangles=1,235,642
+[SUCCESS] /home/ash3/fem_detector_v4/mesh_hybrid.msh; tetrahedra=29,753,500; nodes=4,874,191; factor=0.59386
+	Command being timed: "env STRIP_TARGET_TETS=30000000 STRIP_MAX_TETS=36000000 STRIP_GMSH_THREADS=8 STRIP_MESH_ATTEMPTS=3 STRIP_MESH_FACTOR=0.7 python3 -u strip_mesh.py"
+	User time (seconds): 2023.68
+	System time (seconds): 4.06
+	Percent of CPU this job got: 458%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:22.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4866616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2226787
+	Voluntary context switches: 2934
+	Involuntary context switches: 12005
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5606880
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
